@@ -1,0 +1,19 @@
+/* Custom admin colors for Sistema Cursos Online */
+
+#header {
+  background-color: #2c3e50 !important;
+}
+
+.module caption, .module h2 {
+  color: #2c3e50 !important;
+}
+
+.branding h1, #site-name a {
+  color: #ffffff !important;
+  text-decoration: none;
+}
+
+.submit-row input[type=submit], .btn-primary {
+  background-color: #1abc9c !important;
+  border-color: #16a085 !important;
+}

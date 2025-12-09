@@ -1,0 +1,89 @@
+{% extends 'base.html' %}
+
+{% block titulo %}{% if is_edit %}Editar Aula{% else %}Nova Aula{% endif %}{% endblock %}
+
+{% block body %}
+<div class="container mt-4">
+  <h2>{% if is_edit %}Editar Aula{% else %}Nova Aula{% endif %} — {{ curso.nome }}</h2>
+  <hr>
+  <form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    <div class="form-group">
+      {{ form.nome.label_tag }}
+      {{ form.nome }}
+    </div>
+    <div class="form-group">
+      {{ form.descricao.label_tag }}
+      {{ form.descricao }}
+    </div>
+    <div class="form-group">
+      {{ form.video_url.label_tag }}
+      {{ form.video_url }}
+      <small class="form-text text-muted">Cole um link de vídeo (YouTube/Vimeo) ou deixe vazio para upload.</small>
+    </div>
+    <div class="form-group">
+      {{ form.aula.label_tag }}
+      {{ form.aula }}
+      <small class="form-text text-muted">Envie um arquivo de vídeo como fallback (mp4).</small>
+    </div>
+    <div class="form-group">
+      {{ form.material.label_tag }}
+      {{ form.material }}
+      <small class="form-text text-muted">Material complementar (pdf, docx, pptx).</small>
+    </div>
+    <div class="form-group">
+      <button class="btn btn-primary" type="submit">Salvar</button>
+      <a href="{% url 'curso' curso.id %}" class="btn btn-secondary">Cancelar</a>
+    </div>
+  </form>
+</div>
+{% endblock %}
+{% extends 'base.html' %}
+
+{% block titulo %}{% if is_edit %}Editar Aula{% else %}Nova Aula{% endif %}{% endblock %}
+
+{% block body %}
+<div class="container mt-4">
+  <h2>{% if is_edit %}Editar Aula{% else %}Criar nova aula{% endif %} - {{ curso.nome }}</h2>
+  <hr>
+
+  <form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+
+    <div class="form-group">
+      {{ form.nome.label_tag }}
+      {{ form.nome }}
+      {{ form.nome.errors }}
+    </div>
+
+    <div class="form-group">
+      {{ form.descricao.label_tag }}
+      {{ form.descricao }}
+      {{ form.descricao.errors }}
+    </div>
+
+    <div class="form-group">
+      {{ form.video_url.label_tag }}
+      {{ form.video_url }}
+      {{ form.video_url.errors }}
+    </div>
+
+    <div class="form-group">
+      {{ form.aula.label_tag }}
+      {{ form.aula }}
+      {{ form.aula.errors }}
+    </div>
+
+    <div class="form-group">
+      {{ form.material.label_tag }}
+      {{ form.material }}
+      {{ form.material.errors }}
+    </div>
+
+    <button type="submit" class="btn btn-primary">Salvar</button>
+    <a href="{% url 'curso' curso.id %}" class="btn btn-secondary">Cancelar</a>
+  </form>
+
+</div>
+{% endblock %}
